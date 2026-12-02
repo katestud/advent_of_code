@@ -3,14 +3,14 @@ require_relative "../../src/toolkit"
 class DustyShed
 
   def initialize(file_name = "input.txt")
-    @input = File.readlines(file_name, chomp: true).map(&:to_i)
+    @ids_by_count = File.readlines(file_name, chomp: true).map(&:to_i).tally
   end
 
   def execute_one
-    @input.tally.max_by(3) { |k, v| v }.map { |a| a.first }.reduce(:*)
+    @ids_by_count.max_by(3) { |k, v| v }.map { |a| a.first }.reduce(:*)
   end
 
   def execute_two
-    @input.length
+    @ids_by_count.min_by(3) { |k, v| v }.map { |a| a.first }.reduce(:*)
   end
 end
